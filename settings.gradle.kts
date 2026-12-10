@@ -23,4 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "StepCounter"
-include(":app")
+include(":mobile")
+include(":wear")
