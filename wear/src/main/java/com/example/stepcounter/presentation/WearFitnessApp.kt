@@ -101,7 +101,6 @@ fun WearFitnessApp(
         }
     }
 
-
     LaunchedEffect(displayedHeartRate, notificationPermissionGranted) {
         if (displayedHeartRate >= 100 && !heartRateNotificationSent && notificationPermissionGranted) {
             showNotification(

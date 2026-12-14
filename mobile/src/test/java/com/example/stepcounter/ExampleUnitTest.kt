@@ -1,4 +1,4 @@
-package com.example.mobile
+package com.example.stepcounter
 
 import org.junit.Test
 

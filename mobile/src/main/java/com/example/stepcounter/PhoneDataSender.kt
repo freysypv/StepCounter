@@ -1,9 +1,11 @@
-package com.example.mobile
+package com.example.stepcounter
 
+import android.annotation.SuppressLint
 import android.content.Context
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 
+@SuppressLint("VisibleForTests")
 fun sendStepsGoalToWatch(
     context: Context,
     stepsGoal: Int,

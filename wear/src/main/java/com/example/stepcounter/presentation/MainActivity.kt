@@ -6,6 +6,7 @@
 package com.example.stepcounter.presentation
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,6 +15,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import com.google.android.gms.wearable.Wearable
 import com.example.stepcounter.presentation.theme.StepCounterTheme
+import com.google.firebase.firestore.ListenerRegistration
+import com.example.shared.`data`.FirebaseRepository
+import com.example.shared.model.FitnessData
 
 
 class MainActivity : ComponentActivity() {
@@ -21,6 +25,9 @@ class MainActivity : ComponentActivity() {
     private var stepsGoal by mutableIntStateOf(10000)
     private lateinit var wearDataListener: WearDataListener
     private lateinit var heartRateSensorManager: HeartRateSensorManager
+
+    private lateinit var repository: FirebaseRepository
+    private var firebaseListener: ListenerRegistration? = null
 
     private val heartRatePermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -32,7 +39,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        repository = FirebaseRepository()
+        createNotificationChannel(this)
         heartRateSensorManager = HeartRateSensorManager(
             context = this,
             onHeartRateChanged = { newHeartRate -> heartRate = newHeartRate }
@@ -43,10 +51,11 @@ class MainActivity : ComponentActivity() {
         }
 
         wearDataListener = WearDataListener(onStepsGoalChanged = { newGoal ->
-            stepsGoal = newGoal
+            //stepsGoal = newGoal
+            runOnUiThread { stepsGoal = newGoal }
         })
 
-        createNotificationChannel(this)
+
         setContent {
             StepCounterTheme {
                 WearFitnessApp(
@@ -68,6 +77,10 @@ class MainActivity : ComponentActivity() {
         if (::wearDataListener.isInitialized) {
             Wearable.getDataClient(this).addListener(wearDataListener)
         }
+
+        if (::repository.isInitialized){
+            startFirebaseListener()
+        }
     }
 
     override fun onPause() {
@@ -79,8 +92,26 @@ class MainActivity : ComponentActivity() {
         if (::wearDataListener.isInitialized) {
             Wearable.getDataClient( this).removeListener(wearDataListener )
         }
+
+        stopFirebaseListener()
     }
 
+    private fun startFirebaseListener(){
+        if (firebaseListener != null) return
+        firebaseListener = repository.listenToFitnessData(
+            onDataChanged = { fitnessData ->
+                runOnUiThread { stepsGoal = fitnessData.dailyGoal.toInt() }
+            },
+            onError = { exception ->
+                Log.e("SharedFirebaseWear", "Firebase listener error", exception)
+            }
+        )
+    }
+
+    private fun stopFirebaseListener() {
+        firebaseListener?.remove()
+        firebaseListener = null
+    }
 
 }
 

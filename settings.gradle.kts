@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "StepCounter"
 include(":mobile")
 include(":wear")
+include(":shared")

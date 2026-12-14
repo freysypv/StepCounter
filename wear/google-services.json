@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "873807734248",
+    "project_id": "wear-fitness-cc7c2",
+    "storage_bucket": "wear-fitness-cc7c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:873807734248:android:c827e3a5e3f48c957af05d",
+        "android_client_info": {
+          "package_name": "com.example.stepcounter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARY1RncSX_d8miZJNWxX0ivh3dnDy8_X0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
