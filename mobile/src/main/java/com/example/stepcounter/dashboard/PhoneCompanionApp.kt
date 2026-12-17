@@ -1,0 +1,96 @@
+package com.example.stepcounter.dashboard
+
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.example.shared.data.FirebaseRepository
+import com.example.stepcounter.sendStepsGoalToWatch
+import com.example.shared.model.FitnessData
+
+@Composable
+fun PhoneCompanionApp(
+    repository: FirebaseRepository,
+    widthSizeClass: WindowWidthSizeClass
+) {
+    val context = LocalContext.current
+    var stepsGoal by remember { mutableIntStateOf(10000) }
+    var sendStatus by remember { mutableStateOf("Not sent") }
+    var cloudData by remember { mutableStateOf<FitnessData?>(null) }
+
+    DisposableEffect(repository) {
+        val listenerRegistration = repository.listenToFitnessData(
+            onDataChanged = { fitnessData ->
+                cloudData = fitnessData
+                stepsGoal = fitnessData.dailyGoal.toInt()
+                sendStatus = "Goal received from Firebase: $stepsGoal"
+            },
+            onError = { exception ->
+                sendStatus = "Firebase listener error: " +
+                        (exception.message ?: "Unknown error")
+            }
+        )
+        onDispose { listenerRegistration.remove() }
+    }
+
+    val onDecrease = {
+        if (stepsGoal > 500) {
+            stepsGoal -= 500
+        }
+    }
+    val onIncrease = {
+        stepsGoal += 500
+    }
+
+    val onSendToWatch = {
+        sendStatus = "Sending..."
+        sendStepsGoalToWatch(
+            context = context,
+            stepsGoal = stepsGoal,
+            onSuccess = { sendStatus = "Sent $stepsGoal to the watch" },
+            onError = { errorMessage -> sendStatus = "Error: $errorMessage" }
+        )
+    }
+
+    val onSaveToFirebase = {
+        sendStatus = "Saving to Firebase..."
+        repository.updateDailyGoal(
+            dailyGoal = stepsGoal.toLong(),
+            onSuccess = { sendStatus = "Saved $stepsGoal in Firebase" },
+            onError = { exception ->
+                sendStatus = "Firebase error: " +
+                        (exception.message ?: "Unknown error")
+            }
+        )
+    }
+
+    val layoutLabel = widthSizeClass.label
+
+    if (widthSizeClass.isNotCompact) {
+        WideDashboard(
+            stepGoal = stepsGoal,
+            sendStatus = sendStatus,
+            layoutLabel = layoutLabel,
+            onDecrease = onDecrease,
+            onIncrease = onIncrease,
+            onSendToWatch = onSendToWatch,
+            onSaveToFirebase = onSaveToFirebase,
+            cloudData = cloudData
+        )
+    } else {
+        CompactDashboard(
+            stepGoal = stepsGoal,
+            sendStatus = sendStatus,
+            layoutLabel = layoutLabel,
+            onDecrease = onDecrease,
+            onIncrease = onIncrease,
+            onSendToWatch = onSendToWatch,
+            onSaveToFirebase = onSaveToFirebase
+        )
+    }
+}
