@@ -23,7 +23,8 @@ fun GoalEditorPane(
     onSendToWatch: () -> Unit = {},
     onSaveToFirebase: () -> Unit = {},
     modifier: Modifier = Modifier,
-    extraContent: @Composable () -> Unit = {}
+    extraContent: @Composable () -> Unit = {},
+    onGoalDropped: ((Int) -> Unit)? = null
 ) {
     Column(
         modifier = modifier
@@ -37,6 +38,7 @@ fun GoalEditorPane(
             onDecrease = onDecrease,
             onIncrease = onIncrease,
             largeNumber = !showStatusHere,
+            onGoalDropped = onGoalDropped,
             modifier = Modifier.fillMaxWidth()
         )
 

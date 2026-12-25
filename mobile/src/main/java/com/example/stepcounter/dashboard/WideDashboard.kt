@@ -25,10 +25,12 @@ fun WideDashboard(
     onIncrease: () -> Unit,
     onSendToWatch: () -> Unit,
     onSaveToFirebase: () -> Unit,
+    onGoalDropped: (Int) -> Unit,
+    modifier: Modifier = Modifier,
     extraEditorContent: @Composable () -> Unit = {}
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 40.dp, vertical = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -53,14 +55,15 @@ fun WideDashboard(
                 onIncrease = onIncrease,
                 onSendToWatch = onSendToWatch,
                 onSaveToFirebase = onSaveToFirebase,
-                modifier = Modifier.weight(0.55f),
-                extraContent = extraEditorContent
+                modifier = Modifier.weight(DashboardDimens.paneWeightEditor),
+                onGoalDropped =onGoalDropped,
+                extraContent = extraEditorContent,
             )
             VerticalDivider()
             DashboardInfoPane(
                 sendStatus = sendStatus,
                 cloudData = cloudData,
-                modifier = Modifier.weight(0.45f)
+                modifier = Modifier.weight(DashboardDimens.paneWeightEditor)
             )
         }
     }

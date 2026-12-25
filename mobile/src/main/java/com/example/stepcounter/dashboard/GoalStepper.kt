@@ -22,7 +22,8 @@ fun GoalStepper(
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
     modifier: Modifier = Modifier,
-    largeNumber: Boolean = false
+    largeNumber: Boolean = false,
+    onGoalDropped: ((Int) -> Unit)? = null
 ){
     Column(
         modifier = modifier
@@ -36,7 +37,7 @@ fun GoalStepper(
             style = MaterialTheme.typography.headlineMedium
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(DashboardDimens.widePadding))
 
         Text(
             text = "Step Goal",
@@ -57,14 +58,28 @@ fun GoalStepper(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            Text(
-                text = "$stepsGoal steps",
-                style = if (largeNumber) {
-                    MaterialTheme.typography.displaySmall
-                } else {
-                    MaterialTheme.typography.headlineSmall
+            if (onGoalDropped != null) {
+                GoalDropTarget(onGoalDropped = onGoalDropped) {
+                    Text(
+                        text = "$stepsGoal",
+                        style = if (largeNumber) {
+                            MaterialTheme.typography.displaySmall
+                        } else {
+                            MaterialTheme.typography.headlineSmall
+                        }
+                    )
                 }
-            )
+
+            } else {
+                Text(
+                    text = "$stepsGoal",
+                    style = if (largeNumber) {
+                        MaterialTheme.typography.displaySmall
+                    } else {
+                        MaterialTheme.typography.headlineSmall
+                    }
+                )
+            }
 
             Spacer(modifier = Modifier.width(16.dp))
 

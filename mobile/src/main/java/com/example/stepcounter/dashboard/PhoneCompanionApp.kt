@@ -47,6 +47,11 @@ fun PhoneCompanionApp(
         stepsGoal += 500
     }
 
+    val onGoalDropped: (Int) ->  Unit = { dropped ->
+        stepsGoal = dropped.coerceAtLeast(500)
+        sendStatus = "Dropped present $dropped (not saved yet)"
+    }
+
     val onSendToWatch = {
         sendStatus = "Sending..."
         sendStepsGoalToWatch(
@@ -80,7 +85,9 @@ fun PhoneCompanionApp(
             onIncrease = onIncrease,
             onSendToWatch = onSendToWatch,
             onSaveToFirebase = onSaveToFirebase,
-            cloudData = cloudData
+            cloudData = cloudData,
+            onGoalDropped = onGoalDropped,
+            extraEditorContent = {GoalPresetRow()}
         )
     } else {
         CompactDashboard(

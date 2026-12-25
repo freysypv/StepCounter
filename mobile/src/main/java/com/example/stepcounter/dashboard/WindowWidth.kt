@@ -9,5 +9,6 @@ val WindowWidthSizeClass.label: String
     get() = when (this) {
         WindowWidthSizeClass.Compact -> "Compact"
         WindowWidthSizeClass.Medium -> "Medium"
-        else -> "Expanded"
+        WindowWidthSizeClass.Expanded -> "Expanded"
+        else -> "Unknown"
     }

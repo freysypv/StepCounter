@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.stepcounter.R
 
 @Composable
 fun SyncActions(
@@ -23,25 +25,27 @@ fun SyncActions(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // String Resources Called by R.
         Button(
             onClick = onSendToWatch
         ) {
-            Text("Send to watch")
+            Text(text = stringResource(R.string.send_to_watch))
         }
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = onSaveToFirebase
         ) {
-            Text(text = "Send to Firebase")
+            Text(text = stringResource(R.string.save_to_firebase))
         }
 
-        if (showsStatus){
-        Spacer(modifier = Modifier.height(8.dp))
+        if (showsStatus) {
+            Spacer(modifier = Modifier.height(8.dp))
 
-        Text(
-            text = "Status: $sendStatus",
-            style = MaterialTheme.typography.bodyMedium
-        )}
+            Text(
+                text = stringResource(R.string.status_prefix, sendStatus),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
     }
 }

@@ -19,11 +19,11 @@ fun CompactDashboard(
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
     onSendToWatch: () -> Unit,
-    onSaveToFirebase: () -> Unit
-
+    onSaveToFirebase: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
